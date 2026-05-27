@@ -22,6 +22,7 @@ pub mod prelude {
             Climbdown, Crane, Crouch, GlobalMovement, Jump, Mantle, Movement, RotateCamera, SwimUp,
             Tac, YankCamera,
         },
+        wallrun::{WallrunCameraTilt, WallrunConfig},
         water::{Water, WaterLevel, WaterState},
     };
 
@@ -59,6 +60,7 @@ use bevy_ecs::{entity::MapEntities, intern::Interned, schedule::ScheduleLabel};
 use bevy_time::Stopwatch;
 use core::time::Duration;
 
+mod airjump;
 pub mod camera;
 mod dynamics;
 mod fixed_update_utils;
@@ -66,6 +68,8 @@ pub mod input;
 mod kcc;
 #[cfg(feature = "pickup")]
 mod pickup_glue;
+mod slide;
+mod wallrun;
 mod water;
 
 /// Plugin group for Ahoy's internal plugins.
@@ -321,6 +325,12 @@ impl CharacterLook {
     pub fn to_quat(&self) -> Quat {
         Quat::from_euler(EulerRot::YXZ, self.yaw, self.pitch, 0.0)
     }
+}
+
+pub enum CharacterContactState {
+    Air,
+    Grounded(MoveHitData),
+    Wallrun,
 }
 
 #[derive(Component, Clone, Reflect, PartialEq, Debug)]

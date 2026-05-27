@@ -96,6 +96,10 @@ pub struct DropObject;
 #[action_output(bool)]
 pub struct ThrowObject;
 
+#[derive(Debug, InputAction)]
+#[action_output(bool)]
+pub struct EnableWallrun;
+
 /// Input accumulated since the last fixed update loop. Is cleared after every fixed update loop.
 #[derive(Component, Clone, Reflect, PartialEq, Default, Debug, MapEntities)]
 #[cfg_attr(feature = "serialize", derive(serde::Serialize, serde::Deserialize))]
